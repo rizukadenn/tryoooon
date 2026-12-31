@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Pernikahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Jost:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<!-- Ilustrasi taman Tuscany, dipakai ulang -->
+<svg width="0" height="0" style="position:absolute"><symbol id="villa" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
+<circle cx="310" cy="55" r="28" fill="#e9c9a8" opacity=".6"/>
+<path d="M0 135Q90 80 190 125T400 105V220H0Z" fill="#c3c8ae"/>
+<path d="M150 82h100v62H150z" fill="#e6d3b8"/><path d="M142 84l58-26 58 26z" fill="#b7816b"/><path d="M230 62h26v82h-26z" fill="#dcc4a5"/><path d="M225 64l18-18 18 18z" fill="#a8735f"/>
+<path d="M162 102h9v15h-9zm22 0h9v15h-9zm22 0h9v15h-9zm31-22h11v14h-11zM193 144v-18q7-9 14 0v18z" fill="#776355"/>
+<path d="M0 165Q120 115 240 155T400 145V220H0Z" fill="#a3aa91"/>
+<g fill="#5d6650"><ellipse cx="62" cy="122" rx="9" ry="46"/><ellipse cx="84" cy="138" rx="7" ry="32"/><ellipse cx="118" cy="132" rx="6" ry="28"/><ellipse cx="296" cy="122" rx="8" ry="40"/><ellipse cx="340" cy="132" rx="10" ry="50"/></g>
+<path d="M0 190Q160 150 400 188V220H0Z" fill="#737b62"/><path d="M188 145Q230 175 150 220h90Q260 175 204 145Z" fill="#e9dfd0"/>
+</symbol></svg>
+
+<div id="cover">
+  <i class="bloom tl"></i><i class="bloom br"></i>
+  <p>The Wedding of</p><h1 data-k="pasangan"></h1><p data-k="tanggal"></p>
+  <p class="guest">Kepada Yth.<br><b id="guest">Tamu Undangan</b></p>
+  <button class="btn" id="open">Open Invitation</button>
+  <svg class="scene"><use href="#villa"/></svg>
+</div>
+
+<main>
+<header class="hero"><p>Kami akan menikah</p><h1 data-k="pasangan"></h1><p class="rule" data-k="tanggal"></p><svg class="scene parallax"><use href="#villa"/></svg></header>
+
+<section class="rv"><i class="bloom mid"></i><p class="quote">“Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p><p>QS. Ar-Rum: 21</p></section>
+
+<section class="rv"><h2>Mempelai</h2>
+  <article class="person"><img src="foto/bride.jpg" alt="Mempelai wanita"><h3 data-k="wanita"></h3><p data-k="ortuWanita"></p></article>
+  <p class="script">&amp;</p>
+  <article class="person flip"><img src="foto/groom.jpg" alt="Mempelai pria"><h3 data-k="pria"></h3><p data-k="ortuPria"></p></article>
+</section>
+
+<section class="rv"><h2>Love Story</h2><ol id="story"></ol></section>
+
+<section class="rv"><h2>Wedding Event</h2><p data-k="tanggal"></p>
+  <div class="frame"><h3>Akad Nikah</h3><p>09.00 WIB</p><hr><h3>Resepsi</h3><p>11.00 – 14.00 WIB</p><p data-k="lokasi"></p><a class="btn" id="maps" target="_blank" rel="noopener">Google Maps</a></div>
+  <div id="countdown"></div>
+</section>
+
+<section class="rv"><h2>Gallery</h2><div id="gallery"></div></section>
+
+<section class="rv"><h2>RSVP</h2>
+  <form id="rsvp">
+    <input name="nama" placeholder="Nama tamu" required maxlength="60">
+    <input name="jumlah" type="number" min="1" max="10" value="1" aria-label="Jumlah tamu">
+    <select name="status" aria-label="Status kehadiran"><option>Hadir</option><option>Tidak hadir</option></select>
+    <button class="btn">Kirim &amp; konfirmasi WhatsApp</button><output></output>
+  </form>
+</section>
+
+<section class="rv"><h2>Wedding Gift</h2><p>Doa restumu adalah hadiah terindah. Jika ingin mengirim tanda kasih:</p>
+  <div class="frame"><h3 data-k="bank"></h3><p class="num" data-k="rekening"></p><p>a.n. <span data-k="pemilik"></span></p><button class="btn" id="copy">Salin rekening</button> <a class="btn ghost" id="giftWa" target="_blank" rel="noopener">Konfirmasi hadiah</a></div>
+</section>
+
+<section class="rv"><h2>Wishes &amp; Messages</h2>
+  <form id="wish"><input name="nama" placeholder="Nama pengirim" required maxlength="60"><textarea name="pesan" rows="3" placeholder="Ucapan dan doa" required maxlength="400"></textarea><button class="btn">Kirim ucapan</button><output></output></form>
+  <ul id="wishes"></ul>
+</section>
+
+<footer class="rv"><i class="bloom mid"></i><p>Terima kasih atas doa dan kehadiranmu.</p><h2 data-k="pasangan"></h2><svg class="scene"><use href="#villa"/></svg></footer>
+</main>
+
+<button id="music" aria-label="Putar atau jeda musik">♪</button>
+<dialog id="light"><img alt="Foto diperbesar"><button class="btn">Tutup</button></dialog>
+<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>
